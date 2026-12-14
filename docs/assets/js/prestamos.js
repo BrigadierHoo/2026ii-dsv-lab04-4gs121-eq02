@@ -116,9 +116,7 @@ cuerpoPrestamos.addEventListener("click", (evento) => {
 
 
 // TODO C5 cargarPrestamos(): fetch y estados, igual que el catálogo.
-async function cargarPrestamos() {
-
-}
+git commit -m "feat: un solo manejador click para Renovar"
 
 // TODO C6 Quita las barras de la línea siguiente cuando cargarPrestamos esté escrita.
 // cargarPrestamos();
