@@ -33,10 +33,10 @@ function sumarDias(iso, dias) {
 
 // TODO C1 motivoParaNoRenovar(prestamo): "" si se puede renovar, o el motivo si no.
 function motivoParaNoRenovar(prestamo) {
-if (cuenta.adeudos) return "Tienes adeudos pendientes.";
+  if (cuenta.adeudos) return "Tienes adeudos pendientes.";
   if (cuenta.multas > 0) return "Tienes multas sin pagar.";
   if (prestamo.renovaciones >= MAX_RENOVACIONES) return "Ya usaste las tres renovaciones.";
-  return "";   
+  return "";
 }
 
 // TODO C2 crearFilaPrestamo(prestamo, indice): un <tr> con seis celdas y el botón «Renovar».
@@ -116,7 +116,28 @@ cuerpoPrestamos.addEventListener("click", (evento) => {
 
 
 // TODO C5 cargarPrestamos(): fetch y estados, igual que el catálogo.
-git commit -m "feat: un solo manejador click para Renovar"
+async function cargarPrestamos() {
+  estadoPrestamos.classList.remove("con-error");
+  estadoPrestamos.textContent = "Cargando tus préstamos…";
+  try {
+    const respuesta = await fetch("data/cuenta.json");
+    if (!respuesta.ok) {
+      throw new Error(`el servidor respondió ${respuesta.status}`);
+    }
+    cuenta = await respuesta.json();
+    pintarPrestamos();
+    estadoPrestamos.textContent = "";
+  } catch (error) {
+    console.error("Préstamos:", error);
+    estadoPrestamos.classList.add("con-error");
+    estadoPrestamos.textContent = "No se pudieron cargar tus préstamos. ";
+    const reintentar = document.createElement("button");
+    reintentar.type = "button";
+    reintentar.textContent = "Reintentar";
+    reintentar.addEventListener("click", cargarPrestamos);
+    estadoPrestamos.append(reintentar);
+  }
+}
 
 // TODO C6 Quita las barras de la línea siguiente cuando cargarPrestamos esté escrita.
-// cargarPrestamos();
+cargarPrestamos();
